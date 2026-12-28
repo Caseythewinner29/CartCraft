@@ -1,19 +1,19 @@
 # CartCraft
 
-Hi, I'm Casey, and I made CartCraft because grocery shopping is way easier when your list is already sorted by store.
+CartCraft is a shopping-list application I developed to make grocery planning more organized and efficient. Rather than maintaining a single undifferentiated list, CartCraft groups items by store, reflecting how shopping trips are actually completed.
 
-CartCraft is my shopping companion. Instead of one giant list where everything is mixed together, I organize my items by the store I'm buying them from. When I'm actually in a store, I open that store's list and just work through it. No scrolling past stuff that belongs somewhere else, no forgetting the one thing I went there for.
+Each store has its own list, allowing items to be reviewed and checked off in context while shopping. A consolidated view remains available for planning across all stores.
 
-What it does:
+## Features
 
-- **Lists by store** - every store gets its own list, so shopping trips stay simple.
-- **All items view** - see everything I need in one place when I'm planning the week.
-- **Quick add** - add an item, pick the store, done. It takes two seconds.
-- **Store links** - jump straight to the store's app or site when I need to check something.
+- **Store-based lists:** Organize purchases according to where each item will be bought.
+- **Consolidated item view:** Review every planned purchase in one place during weekly planning.
+- **Efficient item entry:** Add items and assign them to a store with minimal friction.
+- **Store access:** Navigate directly to relevant store applications or websites when additional information is needed.
 
-Weekly shopping used to mean rewriting the same list over and over. CartCraft is my fix for that: plan once, shop store by store, check things off as I go.
+I built CartCraft to replace repetitive, manually rewritten lists with a consistent system that supports planning once and shopping methodically, store by store.
 
-I originally built this on Base44 and copied the code here to GitHub so I have my own copy of it. The app still uses Base44 for its data and logins for now.
+The project was originally developed on Base44. Its source code is now maintained in this repository.
 
 ---
 
