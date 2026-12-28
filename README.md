@@ -1,4 +1,23 @@
-**Welcome to your Base44 project** 
+# CartCraft
+
+Hi, I'm Casey, and I made CartCraft because grocery shopping is way easier when your list is already sorted by store.
+
+CartCraft is my shopping companion. Instead of one giant list where everything is mixed together, I organize my items by the store I'm buying them from. When I'm actually in a store, I open that store's list and just work through it. No scrolling past stuff that belongs somewhere else, no forgetting the one thing I went there for.
+
+What it does:
+
+- **Lists by store** - every store gets its own list, so shopping trips stay simple.
+- **All items view** - see everything I need in one place when I'm planning the week.
+- **Quick add** - add an item, pick the store, done. It takes two seconds.
+- **Store links** - jump straight to the store's app or site when I need to check something.
+
+Weekly shopping used to mean rewriting the same list over and over. CartCraft is my fix for that: plan once, shop store by store, check things off as I go.
+
+I originally built this on Base44 and copied the code here to GitHub so I have my own copy of it. The app still uses Base44 for its data and logins for now.
+
+---
+
+## Running it locally
 
 **About**
 
