@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
+import { localClient } from "@/api/localClient";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, ShoppingBag, Check, ListChecks } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,11 +15,11 @@ export default function Dashboard() {
 
   const { data: items = [], isLoading } = useQuery({
     queryKey: ["shopping-items"],
-    queryFn: () => base44.entities.ShoppingItem.list("-created_date", 500),
+    queryFn: () => localClient.entities.ShoppingItem.list("-created_date", 500),
   });
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.ShoppingItem.create(data),
+    mutationFn: (data) => localClient.entities.ShoppingItem.create(data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["shopping-items"] }),
   });
 

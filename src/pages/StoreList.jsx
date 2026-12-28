@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
+import { localClient } from "@/api/localClient";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Plus, ExternalLink, Trash2, CheckCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,25 +23,25 @@ export default function StoreList() {
 
   const { data: items = [], isLoading } = useQuery({
     queryKey: ["shopping-items", storeKey],
-    queryFn: () => base44.entities.ShoppingItem.filter({ store: storeKey }, "-created_date", 500),
+    queryFn: () => localClient.entities.ShoppingItem.filter({ store: storeKey }, "-created_date", 500),
   });
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.ShoppingItem.create(data),
+    mutationFn: (data) => localClient.entities.ShoppingItem.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["shopping-items"] });
     },
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.ShoppingItem.update(id, data),
+    mutationFn: ({ id, data }) => localClient.entities.ShoppingItem.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["shopping-items"] });
     },
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id) => base44.entities.ShoppingItem.delete(id),
+    mutationFn: (id) => localClient.entities.ShoppingItem.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["shopping-items"] });
     },
@@ -51,7 +51,7 @@ export default function StoreList() {
     mutationFn: async () => {
       const completed = items.filter((i) => i.checked);
       for (const item of completed) {
-        await base44.entities.ShoppingItem.delete(item.id);
+        await localClient.entities.ShoppingItem.delete(item.id);
       }
     },
     onSuccess: () => {
