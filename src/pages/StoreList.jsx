@@ -10,7 +10,7 @@ import ShoppingItemRow from "@/components/shopping/ShoppingItemRow";
 import AddItemModal from "@/components/shopping/AddItemModal";
 import StoreEditorModal from "@/components/shopping/StoreEditorModal";
 import EmptyState from "@/components/shopping/EmptyState";
-import { tint, shade, gradient } from "@/components/shopping/StoreConfig";
+import { tint } from "@/components/shopping/StoreConfig";
 import { useCatalog, findEntry } from "@/hooks/useCatalog";
 import { cn } from "@/lib/utils";
 
@@ -90,8 +90,8 @@ export default function StoreList() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="animate-pulse flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-purple-200" />
-          <div className="h-3 w-24 bg-purple-100 rounded" />
+          <div className="w-10 h-10 rounded-full bg-stone-200" />
+          <div className="h-3 w-24 bg-stone-200/70 rounded" />
         </div>
       </div>
     );
@@ -104,36 +104,29 @@ export default function StoreList() {
         <div className="pt-6 pb-4">
           <Link
             to={createPageUrl("Dashboard")}
-            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-purple-700 transition-colors mb-4"
+            onClick={() => {
+              try { localStorage.setItem("cartcraft_view", "stores"); } catch {}
+            }}
+            className="inline-flex items-center gap-2 text-sm text-stone-500 hover:text-stone-800 transition-colors mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             All Stores
           </Link>
 
-          <div
-            className="relative overflow-hidden rounded-3xl p-6 mt-2 border bg-white/70 backdrop-blur-sm shadow-sm"
-            style={{
-              backgroundColor: tint(store.color, 0.12),
-              borderColor: tint(store.color, 0.35),
-            }}
-          >
-            <div
-              className="pointer-events-none absolute -top-14 -right-14 w-40 h-40 rounded-full blur-3xl"
-              style={{ backgroundColor: tint(store.color, 0.4) }}
-            />
-            <div className="relative flex items-center justify-between gap-3">
+          <div className="rounded-2xl p-6 mt-2 border border-stone-200/80 bg-white shadow-[0_1px_3px_rgba(68,64,60,0.05)]">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className="w-14 h-14 rounded-3xl flex items-center justify-center text-3xl shadow-md shrink-0"
-                  style={{ background: gradient(store.color), boxShadow: `0 10px 24px ${tint(store.color, 0.45)}` }}
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0"
+                  style={{ backgroundColor: tint(store.color, 0.14) }}
                 >
-                  <span className="drop-shadow-sm">{store.icon}</span>
+                  {store.icon}
                 </span>
                 <div className="min-w-0">
-                  <h1 className="text-xl font-bold truncate" style={{ color: shade(store.color) }}>
+                  <h1 className="text-xl font-semibold truncate text-stone-900">
                     {store.name}
                   </h1>
-                  <p className="text-sm text-gray-500 mt-0.5">
+                  <p className="text-sm text-stone-500 mt-0.5">
                     {totalCount - checkedCount} of {totalCount} items remaining
                   </p>
                 </div>
@@ -141,8 +134,7 @@ export default function StoreList() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setShowStoreEditor(true)}
-                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white/80 hover:bg-white border shadow-sm"
-                  style={{ borderColor: tint(store.color, 0.35), color: shade(store.color) }}
+                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-stone-50 border border-stone-200 text-stone-600"
                 >
                   <Pencil className="w-4 h-4" />
                   <span className="hidden sm:inline">Customize</span>
@@ -152,8 +144,7 @@ export default function StoreList() {
                     href={store.appUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white/80 hover:bg-white border shadow-sm"
-                    style={{ borderColor: tint(store.color, 0.35), color: shade(store.color) }}
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-stone-50 border border-stone-200 text-stone-600"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span className="hidden sm:inline">Open App</span>
@@ -164,11 +155,11 @@ export default function StoreList() {
 
             {/* Progress */}
             {totalCount > 0 && (
-              <div className="relative mt-4">
-                <div className="h-2.5 bg-white/70 rounded-full overflow-hidden">
+              <div className="mt-4">
+                <div className="h-1.5 bg-stone-100 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
-                    style={{ background: gradient(store.color) }}
+                    style={{ backgroundColor: store.color }}
                     initial={{ width: 0 }}
                     animate={{ width: `${(checkedCount / totalCount) * 100}%` }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
@@ -181,7 +172,7 @@ export default function StoreList() {
 
         {/* Actions Bar */}
         <div className="flex items-center justify-between py-4 gap-2">
-          <div className="flex bg-white/80 backdrop-blur-sm rounded-2xl border border-purple-100 p-1 shadow-sm">
+          <div className="flex bg-[#ECE8E0] rounded-full p-1">
             {[
               { key: "active", label: "To Buy" },
               { key: "completed", label: "Done" },
@@ -191,12 +182,11 @@ export default function StoreList() {
                 key={key}
                 onClick={() => setFilter(key)}
                 className={cn(
-                  "px-4 py-1.5 rounded-xl text-sm font-medium transition-all",
+                  "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
                   filter === key
-                    ? "text-white shadow-sm"
-                    : "text-gray-500 hover:text-purple-700"
+                    ? "bg-white text-stone-900 shadow-[0_1px_4px_rgba(68,64,60,0.12)]"
+                    : "text-stone-500 hover:text-stone-700"
                 )}
-                style={filter === key ? { background: gradient(store.color) } : undefined}
               >
                 {label}
               </button>
@@ -209,7 +199,7 @@ export default function StoreList() {
                 variant="ghost"
                 size="sm"
                 onClick={() => clearCompletedMutation.mutate()}
-                className="text-gray-400 hover:text-red-500 text-xs rounded-lg"
+                className="text-stone-400 hover:text-red-500 text-xs rounded-lg"
               >
                 <Trash2 className="w-3.5 h-3.5 mr-1" />
                 Clear Done
@@ -218,7 +208,7 @@ export default function StoreList() {
             <Button
               onClick={() => setShowAddModal(true)}
               size="sm"
-              className="rounded-xl text-white bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 hover:opacity-90 shadow-md shadow-purple-500/20"
+              className="rounded-xl text-white bg-stone-800 hover:bg-stone-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-1" />
               Add
@@ -236,19 +226,16 @@ export default function StoreList() {
                   <div className="flex items-center gap-2 mb-2 px-1">
                     <span
                       className="w-6 h-6 rounded-lg flex items-center justify-center text-sm"
-                      style={{ backgroundColor: tint(cat.color, 0.18) }}
+                      style={{ backgroundColor: tint(cat.color, 0.14) }}
                     >
                       {cat.icon}
                     </span>
-                    <h3
-                      className="text-xs font-semibold uppercase tracking-wider"
-                      style={{ color: shade(cat.color, 0.15) }}
-                    >
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                       {cat.name}
                     </h3>
-                    <span className="text-xs text-gray-400">({categoryItems.length})</span>
+                    <span className="text-xs text-stone-400">({categoryItems.length})</span>
                   </div>
-                  <div className="bg-white/80 backdrop-blur-sm rounded-3xl border border-white/80 shadow-sm divide-y divide-purple-50 overflow-hidden">
+                  <div className="bg-white rounded-2xl border border-stone-200/80 shadow-[0_1px_3px_rgba(68,64,60,0.05)] divide-y divide-stone-100 overflow-hidden">
                     <AnimatePresence>
                       {categoryItems.map((item) => (
                         <ShoppingItemRow
@@ -284,11 +271,11 @@ export default function StoreList() {
             animate={{ opacity: 1, scale: 1 }}
             className="text-center py-12"
           >
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center mx-auto mb-4">
-              <CheckCheck className="w-8 h-8 text-purple-600" />
+            <div className="w-14 h-14 rounded-full bg-[#EEF1EE] flex items-center justify-center mx-auto mb-4">
+              <CheckCheck className="w-7 h-7 text-[#5F7161]" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900">All done! 🎉</h3>
-            <p className="text-sm text-gray-500 mt-1">You've checked off everything at {store.name}</p>
+            <h3 className="text-lg font-semibold text-stone-800">All done</h3>
+            <p className="text-sm text-stone-500 mt-1">You've checked off everything at {store.name}</p>
           </motion.div>
         )}
       </div>

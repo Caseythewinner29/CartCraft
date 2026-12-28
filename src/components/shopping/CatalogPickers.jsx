@@ -19,7 +19,7 @@ export function IconPicker({ icons, value, onChange, color }) {
             aria-label={`Use ${icon} as logo`}
             className={cn(
               "h-9 rounded-lg text-lg flex items-center justify-center transition-all hover:scale-110",
-              value === icon ? "ring-2 ring-offset-1 scale-110" : "bg-white/70"
+              value === icon ? "ring-2 ring-offset-1 scale-110" : "bg-stone-50"
             )}
             style={
               value === icon
@@ -35,7 +35,7 @@ export function IconPicker({ icons, value, onChange, color }) {
         value={value}
         onChange={(e) => onChange(e.target.value.slice(0, 4))}
         placeholder="…or type any emoji / initials"
-        className="mt-2 h-10 rounded-xl border-gray-200 bg-white/80"
+        className="mt-2 h-10 rounded-xl border-stone-200 bg-white"
       />
     </div>
   );
@@ -55,7 +55,7 @@ export function ColorPicker({ value, onChange }) {
             aria-label={`Use color ${swatch}`}
             className={cn(
               "w-8 h-8 rounded-full flex items-center justify-center transition-transform hover:scale-110",
-              value?.toLowerCase() === swatch && "ring-2 ring-offset-2 ring-gray-400 scale-110"
+              value?.toLowerCase() === swatch && "ring-2 ring-offset-2 ring-stone-400 scale-110"
             )}
             style={{ backgroundColor: swatch }}
           >
@@ -63,16 +63,13 @@ export function ColorPicker({ value, onChange }) {
           </button>
         ))}
         <label
-          className="relative w-8 h-8 rounded-full cursor-pointer overflow-hidden ring-1 ring-gray-200 hover:scale-110 transition-transform"
-          style={{
-            background:
-              "conic-gradient(#f472b6, #eab308, #22c55e, #38bdf8, #8b5cf6, #f472b6)",
-          }}
+          className="relative w-8 h-8 rounded-full cursor-pointer overflow-hidden ring-1 ring-stone-300 bg-white flex items-center justify-center text-stone-500 text-base leading-none hover:scale-110 transition-transform"
           title="Pick any color"
         >
+          +
           <input
             type="color"
-            value={value || "#8b5cf6"}
+            value={value || "#78716c"}
             onChange={(e) => onChange(e.target.value)}
             className="absolute inset-0 opacity-0 cursor-pointer"
             aria-label="Pick any color"

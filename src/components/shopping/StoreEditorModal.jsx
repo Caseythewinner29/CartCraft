@@ -6,12 +6,12 @@ import { Label } from "@/components/ui/label";
 import { Trash2 } from "lucide-react";
 import { catalog } from "@/api/localClient";
 import { IconPicker, ColorPicker } from "./CatalogPickers";
-import { STORE_ICONS, tint, shade, gradient } from "./StoreConfig";
+import { STORE_ICONS, tint } from "./StoreConfig";
 
 // Add a new store (store = null) or customize an existing one.
 // Deleting a store moves its items to "Other" — nothing is lost.
 export default function StoreEditorModal({ open, onClose, store, itemCount = 0, onSaved, onDeleted }) {
-  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#ec4899", appUrl: "" });
+  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#5f7161", appUrl: "" });
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
       setForm(
         store
           ? { name: store.name, icon: store.icon, color: store.color, appUrl: store.appUrl || "" }
-          : { name: "", icon: "🛒", color: "#ec4899", appUrl: "" }
+          : { name: "", icon: "🛒", color: "#5f7161", appUrl: "" }
       );
       setConfirmingDelete(false);
     }
@@ -43,7 +43,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md rounded-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md rounded-2xl max-h-[90vh] overflow-y-auto bg-white">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             {store ? "Customize Store" : "Add a Store"}
@@ -51,18 +51,15 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
         </DialogHeader>
 
         {/* Live preview */}
-        <div
-          className="rounded-2xl border p-4 flex items-center gap-3"
-          style={{ backgroundColor: tint(form.color, 0.12), borderColor: tint(form.color, 0.35) }}
-        >
+        <div className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-4 flex items-center gap-3">
           <span
-            className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm shrink-0"
-            style={{ background: gradient(form.color) }}
+            className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0"
+            style={{ backgroundColor: tint(form.color, 0.16) }}
           >
-            <span className="drop-shadow-sm">{form.icon || "🛒"}</span>
+            {form.icon || "🛒"}
           </span>
           <div className="min-w-0">
-            <p className="font-semibold truncate" style={{ color: shade(form.color) }}>
+            <p className="font-semibold truncate text-stone-800">
               {form.name.trim() || "Your Store"}
             </p>
             <p className="text-xs text-gray-500">Preview</p>
@@ -76,7 +73,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
               placeholder="e.g. Farmers Market"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white/80"
+              className="mt-1.5 h-11 rounded-xl border-stone-200 bg-white"
               autoFocus={!store}
             />
           </div>
@@ -96,14 +93,14 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
               placeholder="https://…"
               value={form.appUrl}
               onChange={(e) => setForm({ ...form, appUrl: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white/80"
+              className="mt-1.5 h-11 rounded-xl border-stone-200 bg-white"
             />
           </div>
 
           <Button
             type="submit"
             disabled={!form.name.trim()}
-            className="w-full h-11 rounded-xl text-white font-medium bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 hover:opacity-90 shadow-lg shadow-purple-500/20"
+            className="w-full h-11 rounded-xl text-white font-medium bg-stone-800 hover:bg-stone-700 shadow-none"
           >
             {store ? "Save Changes" : "Add Store"}
           </Button>

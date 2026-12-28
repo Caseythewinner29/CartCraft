@@ -20,19 +20,19 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
       transition={{ duration: 0.2 }}
       className={cn(
         "group flex items-center gap-3 px-4 py-3 transition-all duration-200",
-        "hover:bg-pink-50/50",
+        "hover:bg-stone-50",
         item.checked && "opacity-50"
       )}
     >
       <Checkbox
         checked={item.checked}
         onCheckedChange={() => onToggle(item)}
-        className="h-5 w-5 rounded-full border-2 border-purple-300 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
+        className="h-5 w-5 rounded-full border-2 border-stone-300 data-[state=checked]:bg-[#5F7161] data-[state=checked]:border-[#5F7161]"
       />
 
       <span
         className="w-9 h-9 rounded-xl flex items-center justify-center text-lg select-none shrink-0"
-        style={{ backgroundColor: tint(category.color, 0.16) }}
+        style={{ backgroundColor: tint(category.color, 0.14) }}
         title={category.name}
       >
         {category.icon}
@@ -40,8 +40,8 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
 
       <div className="flex-1 min-w-0">
         <p className={cn(
-          "font-medium text-gray-900 truncate transition-all",
-          item.checked && "line-through text-gray-400"
+          "font-medium text-stone-800 truncate transition-all",
+          item.checked && "line-through text-stone-400"
         )}>
           {item.name}
         </p>

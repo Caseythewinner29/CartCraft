@@ -6,12 +6,12 @@ import { Label } from "@/components/ui/label";
 import { Trash2 } from "lucide-react";
 import { catalog } from "@/api/localClient";
 import { IconPicker, ColorPicker } from "./CatalogPickers";
-import { CATEGORY_ICONS, tint, shade } from "./StoreConfig";
+import { CATEGORY_ICONS, tint } from "./StoreConfig";
 
 // Add a new category (category = null) or customize an existing one.
 // Deleting a category moves its items to "Other" — nothing is lost.
 export default function CategoryEditorModal({ open, onClose, category, itemCount = 0, onSaved, onDeleted }) {
-  const [form, setForm] = useState({ name: "", icon: "✨", color: "#a855f7" });
+  const [form, setForm] = useState({ name: "", icon: "✨", color: "#8a7d6b" });
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
       setForm(
         category
           ? { name: category.name, icon: category.icon, color: category.color }
-          : { name: "", icon: "✨", color: "#a855f7" }
+          : { name: "", icon: "✨", color: "#8a7d6b" }
       );
       setConfirmingDelete(false);
     }
@@ -43,7 +43,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md rounded-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md rounded-2xl max-h-[90vh] overflow-y-auto bg-white">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             {category ? "Customize Category" : "Add a Category"}
@@ -52,15 +52,13 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
 
         {/* Live preview */}
         <div className="flex items-center gap-2">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium"
-            style={{
-              backgroundColor: tint(form.color, 0.14),
-              borderColor: tint(form.color, 0.4),
-              color: shade(form.color),
-            }}
-          >
-            <span>{form.icon || "✨"}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700">
+            <span
+              className="w-5 h-5 rounded-md flex items-center justify-center text-xs"
+              style={{ backgroundColor: tint(form.color, 0.16) }}
+            >
+              {form.icon || "✨"}
+            </span>
             {form.name.trim() || "Your Category"}
           </span>
           <span className="text-xs text-gray-400">Preview</span>
@@ -73,7 +71,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
               placeholder="e.g. Baking Supplies"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white/80"
+              className="mt-1.5 h-11 rounded-xl border-stone-200 bg-white"
               autoFocus={!category}
             />
           </div>
@@ -90,7 +88,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
           <Button
             type="submit"
             disabled={!form.name.trim()}
-            className="w-full h-11 rounded-xl text-white font-medium bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 hover:opacity-90 shadow-lg shadow-purple-500/20"
+            className="w-full h-11 rounded-xl text-white font-medium bg-stone-800 hover:bg-stone-700 shadow-none"
           >
             {category ? "Save Changes" : "Add Category"}
           </Button>

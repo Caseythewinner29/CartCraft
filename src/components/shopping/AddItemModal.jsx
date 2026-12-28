@@ -51,7 +51,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
   return (
     <>
       <Dialog open={open} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md rounded-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-md rounded-2xl max-h-[90vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold">Add Item</DialogTitle>
           </DialogHeader>
@@ -62,7 +62,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 placeholder="e.g. Organic Milk"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="mt-1.5 h-11 rounded-xl border-gray-200 focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+                className="mt-1.5 h-11 rounded-xl border-stone-200 focus-visible:ring-[#5F7161]/40"
                 autoFocus
               />
             </div>
@@ -110,7 +110,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 <button
                   type="button"
                   onClick={() => setShowStoreEditor(true)}
-                  className="mt-1.5 text-xs font-medium text-purple-600 hover:text-purple-800 inline-flex items-center gap-0.5"
+                  className="mt-1.5 text-xs font-medium text-[#5F7161] hover:text-[#4c5c4e] inline-flex items-center gap-0.5"
                 >
                   <Plus className="w-3 h-3" /> New store
                 </button>
@@ -135,7 +135,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 <button
                   type="button"
                   onClick={() => setShowCategoryEditor(true)}
-                  className="mt-1.5 text-xs font-medium text-purple-600 hover:text-purple-800 inline-flex items-center gap-0.5"
+                  className="mt-1.5 text-xs font-medium text-[#5F7161] hover:text-[#4c5c4e] inline-flex items-center gap-0.5"
                 >
                   <Plus className="w-3 h-3" /> New category
                 </button>
@@ -154,7 +154,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
 
             <Button
               type="submit"
-              className="w-full h-11 rounded-xl text-white font-medium bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 hover:opacity-90 shadow-lg shadow-purple-500/20"
+              className="w-full h-11 rounded-xl text-white font-medium bg-stone-800 hover:bg-stone-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add to List
