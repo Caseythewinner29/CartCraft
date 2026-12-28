@@ -3,11 +3,13 @@ import { motion } from "framer-motion";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
-import { CATEGORY_CONFIG } from "./StoreConfig";
+import { tint } from "./StoreConfig";
+import { useCatalog, findEntry } from "@/hooks/useCatalog";
 import { cn } from "@/lib/utils";
 
 export default function ShoppingItemRow({ item, onToggle, onDelete }) {
-  const category = CATEGORY_CONFIG[item.category] || CATEGORY_CONFIG.other;
+  const { categories } = useCatalog();
+  const category = findEntry(categories, item.category || "other");
 
   return (
     <motion.div
@@ -17,18 +19,24 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
       exit={{ opacity: 0, x: -20 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        "group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200",
-        "hover:bg-gray-50",
+        "group flex items-center gap-3 px-4 py-3 transition-all duration-200",
+        "hover:bg-pink-50/50",
         item.checked && "opacity-50"
       )}
     >
       <Checkbox
         checked={item.checked}
         onCheckedChange={() => onToggle(item)}
-        className="h-5 w-5 rounded-full border-2 border-gray-300 data-[state=checked]:bg-gray-900 data-[state=checked]:border-gray-900"
+        className="h-5 w-5 rounded-full border-2 border-purple-300 data-[state=checked]:bg-purple-500 data-[state=checked]:border-purple-500"
       />
 
-      <span className="text-lg select-none">{category.icon}</span>
+      <span
+        className="w-9 h-9 rounded-xl flex items-center justify-center text-lg select-none shrink-0"
+        style={{ backgroundColor: tint(category.color, 0.16) }}
+        title={category.name}
+      >
+        {category.icon}
+      </span>
 
       <div className="flex-1 min-w-0">
         <p className={cn(
@@ -58,7 +66,8 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
         variant="ghost"
         size="icon"
         onClick={() => onDelete(item)}
-        className="opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg"
+        aria-label={`Delete ${item.name}`}
+        className="sm:opacity-0 sm:group-hover:opacity-100 transition-opacity h-8 w-8 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg shrink-0"
       >
         <Trash2 className="h-4 w-4" />
       </Button>

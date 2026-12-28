@@ -68,6 +68,10 @@ export default function PageNotFound({}) {
                             Go Home
                         </button>
                     </div>
+
+                    <p className="text-xs text-slate-400 pt-4">
+                        © {new Date().getFullYear()} Casey Goldstein. All rights reserved.
+                    </p>
                 </div>
             </div>
         </div>
