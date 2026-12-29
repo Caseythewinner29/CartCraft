@@ -3,12 +3,11 @@
 // so Casey can customize them; this file only holds picker options and
 // color math for turning a chosen hex color into card styles.
 
-// Muted, tasteful swatches to match the calm neutral design. The custom
-// color picker still lets Casey choose literally any color.
+// Bright swatches, matching the original store/category colors.
 export const COLOR_SWATCHES = [
-  "#4a6fa5", "#5b82b4", "#6e8db3", "#35507a", "#78716c", "#8a7d6b",
-  "#a15c4d", "#b4533c", "#c07a3e", "#b08a5a", "#c2a15c", "#7d8a94",
-  "#5b6b73", "#5e7fa6", "#9a5b4f", "#44403c", "#292524", "#a8a29e",
+  "#2563eb", "#ef4444", "#ea580c", "#f97316", "#eab308", "#22c55e",
+  "#16a34a", "#14b8a6", "#38bdf8", "#0284c7", "#6366f1", "#a855f7",
+  "#ec4899", "#f472b6", "#dc2626", "#1d4ed8", "#6b7280", "#111827",
 ];
 
 export const STORE_ICONS = [
@@ -24,7 +23,7 @@ export const CATEGORY_ICONS = [
 ];
 
 function hexToRgb(hex) {
-  const clean = (hex || "#78716c").replace("#", "");
+  const clean = (hex || "#6b7280").replace("#", "");
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
   const n = parseInt(full, 16);
   if (Number.isNaN(n)) return { r: 120, g: 113, b: 108 };

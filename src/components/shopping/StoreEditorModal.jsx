@@ -11,7 +11,7 @@ import { STORE_ICONS, tint } from "./StoreConfig";
 // Add a new store (store = null) or customize an existing one.
 // Deleting a store moves its items to "Other" — nothing is lost.
 export default function StoreEditorModal({ open, onClose, store, itemCount = 0, onSaved, onDeleted }) {
-  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#4a6fa5", appUrl: "" });
+  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#3b82f6", appUrl: "" });
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
       setForm(
         store
           ? { name: store.name, icon: store.icon, color: store.color, appUrl: store.appUrl || "" }
-          : { name: "", icon: "🛒", color: "#4a6fa5", appUrl: "" }
+          : { name: "", icon: "🛒", color: "#3b82f6", appUrl: "" }
       );
       setConfirmingDelete(false);
     }
@@ -51,7 +51,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
         </DialogHeader>
 
         {/* Live preview */}
-        <div className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-4 flex items-center gap-3">
+        <div className="rounded-2xl border border-gray-200 bg-[#F9FAFB] p-4 flex items-center gap-3">
           <span
             className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0"
             style={{ backgroundColor: tint(form.color, 0.16) }}
@@ -59,7 +59,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
             {form.icon || "🛒"}
           </span>
           <div className="min-w-0">
-            <p className="font-semibold truncate text-stone-800">
+            <p className="font-semibold truncate text-gray-800">
               {form.name.trim() || "Your Store"}
             </p>
             <p className="text-xs text-gray-500">Preview</p>
@@ -73,7 +73,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
               placeholder="e.g. Farmers Market"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-stone-200 bg-white"
+              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white"
               autoFocus={!store}
             />
           </div>
@@ -93,14 +93,14 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
               placeholder="https://…"
               value={form.appUrl}
               onChange={(e) => setForm({ ...form, appUrl: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-stone-200 bg-white"
+              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white"
             />
           </div>
 
           <Button
             type="submit"
             disabled={!form.name.trim()}
-            className="w-full h-11 rounded-xl text-white font-medium bg-stone-800 hover:bg-stone-700 shadow-none"
+            className="w-full h-11 rounded-xl text-white font-medium bg-gray-800 hover:bg-gray-700 shadow-none"
           >
             {store ? "Save Changes" : "Add Store"}
           </Button>

@@ -11,30 +11,30 @@ export const CATALOG_EVENT = "cartcraft:catalog-changed";
 // Default stores. Keys match what existing items already reference
 // (item.store === "walmart", etc.), so old lists keep working untouched.
 export const DEFAULT_STORES = [
-  { key: "walmart", name: "Walmart", icon: "🛒", color: "#5b6b73", appUrl: "https://www.walmart.com" },
-  { key: "target", name: "Target", icon: "🎯", color: "#b4533c", appUrl: "https://www.target.com" },
-  { key: "costco", name: "Costco", icon: "🏪", color: "#8c4a3c", appUrl: "https://www.costco.com" },
-  { key: "trader_joes", name: "Trader Joe's", icon: "🌺", color: "#c07a3e", appUrl: "https://www.traderjoes.com" },
-  { key: "whole_foods", name: "Whole Foods", icon: "🥬", color: "#4a6fa5", appUrl: "https://www.wholefoodsmarket.com" },
-  { key: "aldi", name: "Aldi", icon: "🧺", color: "#7a6c5d", appUrl: "https://www.aldi.us" },
-  { key: "kroger", name: "Kroger", icon: "🛒", color: "#35507a", appUrl: "https://www.kroger.com" },
-  { key: "safeway", name: "Safeway", icon: "🏬", color: "#9a5b4f", appUrl: "https://www.safeway.com" },
-  { key: "publix", name: "Publix", icon: "🥬", color: "#5b82b4", appUrl: "https://www.publix.com" },
-  { key: "other", name: "Other", icon: "📦", color: "#78716c", appUrl: "" },
+  { key: "walmart", name: "Walmart", icon: "🔵", color: "#2563eb", appUrl: "https://www.walmart.com" },
+  { key: "target", name: "Target", icon: "🔴", color: "#ef4444", appUrl: "https://www.target.com" },
+  { key: "costco", name: "Costco", icon: "🏪", color: "#b91c1c", appUrl: "https://www.costco.com" },
+  { key: "trader_joes", name: "Trader Joe's", icon: "🌺", color: "#ea580c", appUrl: "https://www.traderjoes.com" },
+  { key: "whole_foods", name: "Whole Foods", icon: "🥬", color: "#16a34a", appUrl: "https://www.wholefoodsmarket.com" },
+  { key: "aldi", name: "Aldi", icon: "🅰️", color: "#0284c7", appUrl: "https://www.aldi.us" },
+  { key: "kroger", name: "Kroger", icon: "🛒", color: "#1d4ed8", appUrl: "https://www.kroger.com" },
+  { key: "safeway", name: "Safeway", icon: "🏬", color: "#dc2626", appUrl: "https://www.safeway.com" },
+  { key: "publix", name: "Publix", icon: "🟢", color: "#15803d", appUrl: "https://www.publix.com" },
+  { key: "other", name: "Other", icon: "📦", color: "#6b7280", appUrl: "" },
 ];
 
 export const DEFAULT_CATEGORIES = [
-  { key: "produce", name: "Produce", icon: "🥑", color: "#5b82b4" },
-  { key: "dairy", name: "Dairy", icon: "🧀", color: "#c2a15c" },
-  { key: "meat", name: "Meat", icon: "🥩", color: "#a15c4d" },
-  { key: "bakery", name: "Bakery", icon: "🍞", color: "#b07d4f" },
-  { key: "frozen", name: "Frozen", icon: "🧊", color: "#7d8a94" },
-  { key: "pantry", name: "Pantry", icon: "🥫", color: "#8a7d6b" },
-  { key: "beverages", name: "Beverages", icon: "🥤", color: "#5e7fa6" },
-  { key: "snacks", name: "Snacks", icon: "🍿", color: "#b08a5a" },
-  { key: "household", name: "Household", icon: "🧹", color: "#6e6a61" },
-  { key: "personal_care", name: "Personal Care", icon: "🧴", color: "#6e8db3" },
-  { key: "other", name: "Other", icon: "📦", color: "#78716c" },
+  { key: "produce", name: "Produce", icon: "🥑", color: "#22c55e" },
+  { key: "dairy", name: "Dairy", icon: "🧀", color: "#eab308" },
+  { key: "meat", name: "Meat", icon: "🥩", color: "#ef4444" },
+  { key: "bakery", name: "Bakery", icon: "🍞", color: "#f97316" },
+  { key: "frozen", name: "Frozen", icon: "🧊", color: "#38bdf8" },
+  { key: "pantry", name: "Pantry", icon: "🥫", color: "#a855f7" },
+  { key: "beverages", name: "Beverages", icon: "🥤", color: "#ec4899" },
+  { key: "snacks", name: "Snacks", icon: "🍿", color: "#f472b6" },
+  { key: "household", name: "Household", icon: "🧹", color: "#6366f1" },
+  { key: "personal_care", name: "Personal Care", icon: "🧴", color: "#14b8a6" },
+  { key: "other", name: "Other", icon: "📦", color: "#6b7280" },
 ];
 
 function readJSON(key, fallback) {
@@ -124,11 +124,21 @@ function uniqueKey(base, existing) {
   return `${base}_${n}`;
 }
 
-// One-time migration: catalogs seeded by the previous (bright pink/purple/
-// blue) version get toned down to the muted defaults. Only entries still
-// exactly matching an old default are touched — anything Casey customized
-// herself is left alone, and after this runs once it never runs again.
-const OLD_BRIGHT_DEFAULTS = {
+// One-time migration: catalogs toned down to muted/sage defaults by the
+// migration get restored to Casey's original bright colors. Only entries
+// still exactly matching a muted default are touched — anything Casey
+// customized herself is left alone, and after this runs once it never
+// runs again. Values are [muted color, muted icon] to match against.
+const MUTED_DEFAULTS = {
+  walmart: ["#5b6b73", "🛒"], target: ["#b4533c", "🎯"], costco: ["#8c4a3c"],
+  trader_joes: ["#c07a3e"], whole_foods: ["#5f7161"], aldi: ["#7a6c5d", "🧺"],
+  kroger: ["#4f6355"], safeway: ["#9a5b4f"], publix: ["#6e7f5c", "🥬"],
+  produce: ["#6e7f5c"], dairy: ["#c2a15c"], meat: ["#a15c4d"],
+  bakery: ["#b07d4f"], frozen: ["#7d8a94"], pantry: ["#8a7d6b"],
+  beverages: ["#6b7f7a"], snacks: ["#b08a5a"], household: ["#6e6a61"],
+  personal_care: ["#7a8471"],
+};
+const ORIGINAL_BRIGHT_DEFAULTS = {
   walmart: ["#2563eb", "🔵"], target: ["#ef4444", "🔴"], costco: ["#b91c1c"],
   trader_joes: ["#ea580c"], whole_foods: ["#16a34a"], aldi: ["#0284c7", "🅰️"],
   kroger: ["#1d4ed8"], safeway: ["#dc2626"], publix: ["#15803d", "🟢"],
@@ -137,25 +147,25 @@ const OLD_BRIGHT_DEFAULTS = {
   beverages: ["#ec4899"], snacks: ["#f472b6"], household: ["#6366f1"],
   personal_care: ["#14b8a6"],
 };
-const CALM_STYLE_KEY = "cartcraft_calm_style_v1";
+const RESTORE_STYLE_KEY = "cartcraft_restore_original_style_v1";
 
-function calmDownCatalog(storageKey, defaults, entries) {
+function restoreOriginalCatalog(storageKey, defaults, entries) {
   try {
-    if (localStorage.getItem(CALM_STYLE_KEY + storageKey)) return entries;
+    if (localStorage.getItem(RESTORE_STYLE_KEY + storageKey)) return entries;
     let changed = false;
     const next = entries.map((entry) => {
-      const old = OLD_BRIGHT_DEFAULTS[entry.key];
+      const old = MUTED_DEFAULTS[entry.key];
       const fresh = defaults.find((d) => d.key === entry.key);
       if (!old || !fresh) return entry;
       const updated = { ...entry };
-      if (entry.color?.toLowerCase() === old[0]) { updated.color = fresh.color; changed = true; }
+      const bluePass = { whole_foods: "#4a6fa5", kroger: "#35507a", publix: "#5b82b4", produce: "#5b82b4", beverages: "#5e7fa6", personal_care: "#6e8db3" };
+      if ([old[0], bluePass[entry.key]].includes(entry.color?.toLowerCase())) { updated.color = fresh.color; changed = true; }
       if (old[1] && entry.icon === old[1]) { updated.icon = fresh.icon; changed = true; }
       return updated;
     });
-    // "other" was purple for stores; tone it down too.
     const other = next.find((e) => e.key === "other");
-    if (other && other.color?.toLowerCase() === "#8b5cf6") { other.color = "#78716c"; changed = true; }
-    localStorage.setItem(CALM_STYLE_KEY + storageKey, "1");
+    if (other && other.color?.toLowerCase() === "#78716c") { other.color = "#6b7280"; changed = true; }
+    localStorage.setItem(RESTORE_STYLE_KEY + storageKey, "1");
     if (changed) localStorage.setItem(storageKey, JSON.stringify(next));
     return next;
   } catch {
@@ -170,7 +180,7 @@ function loadCatalog(storageKey, defaults) {
   if (!stored.some((e) => e.key === "other")) {
     stored.push({ ...defaults.find((d) => d.key === "other") });
   }
-  return calmDownCatalog(storageKey, defaults, stored);
+  return restoreOriginalCatalog(storageKey, defaults, stored);
 }
 
 function saveCatalog(storageKey, entries) {
@@ -190,7 +200,7 @@ function makeCatalog(storageKey, defaults, itemField) {
       const clean = {
         name: entry.name.trim(),
         icon: entry.icon?.trim() || "🛒",
-        color: entry.color || "#78716c",
+        color: entry.color || "#6b7280",
         ...(itemField === "store" ? { appUrl: entry.appUrl?.trim() || "" } : {}),
       };
       if (entry.key) {

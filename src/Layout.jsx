@@ -6,20 +6,20 @@ import React from "react";
 // attention.
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-stone-800">
+    <div className="min-h-screen bg-[#F9FAFB] text-gray-800">
       <style>{`
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
-          background: #FAF9F6;
+          background: #F9FAFB;
         }
       `}</style>
 
       {children}
 
       <footer className="max-w-2xl mx-auto px-4 pb-10 pt-4 text-center">
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-gray-400">
           © {new Date().getFullYear()} Casey Goldstein. All rights reserved.
         </p>
       </footer>

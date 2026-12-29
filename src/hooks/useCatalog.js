@@ -32,5 +32,5 @@ export function findEntry(entries, key, fallbackIcon = "📦") {
   const name = (key || "other")
     .replace(/[_-]+/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
-  return { key: key || "other", name, icon: fallbackIcon, color: "#78716c", appUrl: "", isFallback: true };
+  return { key: key || "other", name, icon: fallbackIcon, color: "#6b7280", appUrl: "", isFallback: true };
 }
