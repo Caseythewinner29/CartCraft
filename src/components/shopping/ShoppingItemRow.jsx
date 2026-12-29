@@ -27,7 +27,7 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
       <Checkbox
         checked={item.checked}
         onCheckedChange={() => onToggle(item)}
-        className="h-5 w-5 rounded-full border-2 border-stone-300 data-[state=checked]:bg-[#5F7161] data-[state=checked]:border-[#5F7161]"
+        className="h-5 w-5 rounded-full border-2 border-stone-300 data-[state=checked]:bg-[#4A6FA5] data-[state=checked]:border-[#4A6FA5]"
       />
 
       <span

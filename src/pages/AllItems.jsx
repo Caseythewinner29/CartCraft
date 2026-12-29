@@ -109,7 +109,7 @@ export default function AllItems() {
               placeholder="Search items..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10 h-11 rounded-xl border-stone-200 bg-white shadow-none focus-visible:ring-[#5F7161]/40"
+              className="pl-10 h-11 rounded-xl border-stone-200 bg-white shadow-none focus-visible:ring-[#4A6FA5]/40"
             />
           </div>
         </div>

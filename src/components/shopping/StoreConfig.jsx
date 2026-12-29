@@ -6,9 +6,9 @@
 // Muted, tasteful swatches to match the calm neutral design. The custom
 // color picker still lets Casey choose literally any color.
 export const COLOR_SWATCHES = [
-  "#5f7161", "#6e7f5c", "#7a8471", "#4f6355", "#78716c", "#8a7d6b",
+  "#4a6fa5", "#5b82b4", "#6e8db3", "#35507a", "#78716c", "#8a7d6b",
   "#a15c4d", "#b4533c", "#c07a3e", "#b08a5a", "#c2a15c", "#7d8a94",
-  "#5b6b73", "#6b7f7a", "#9a5b4f", "#44403c", "#292524", "#a8a29e",
+  "#5b6b73", "#5e7fa6", "#9a5b4f", "#44403c", "#292524", "#a8a29e",
 ];
 
 export const STORE_ICONS = [

@@ -62,7 +62,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 placeholder="e.g. Organic Milk"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="mt-1.5 h-11 rounded-xl border-stone-200 focus-visible:ring-[#5F7161]/40"
+                className="mt-1.5 h-11 rounded-xl border-stone-200 focus-visible:ring-[#4A6FA5]/40"
                 autoFocus
               />
             </div>
@@ -110,7 +110,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 <button
                   type="button"
                   onClick={() => setShowStoreEditor(true)}
-                  className="mt-1.5 text-xs font-medium text-[#5F7161] hover:text-[#4c5c4e] inline-flex items-center gap-0.5"
+                  className="mt-1.5 text-xs font-medium text-[#4A6FA5] hover:text-[#2f4a73] inline-flex items-center gap-0.5"
                 >
                   <Plus className="w-3 h-3" /> New store
                 </button>
@@ -135,7 +135,7 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 <button
                   type="button"
                   onClick={() => setShowCategoryEditor(true)}
-                  className="mt-1.5 text-xs font-medium text-[#5F7161] hover:text-[#4c5c4e] inline-flex items-center gap-0.5"
+                  className="mt-1.5 text-xs font-medium text-[#4A6FA5] hover:text-[#2f4a73] inline-flex items-center gap-0.5"
                 >
                   <Plus className="w-3 h-3" /> New category
                 </button>

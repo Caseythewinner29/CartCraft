@@ -15,25 +15,25 @@ export const DEFAULT_STORES = [
   { key: "target", name: "Target", icon: "🎯", color: "#b4533c", appUrl: "https://www.target.com" },
   { key: "costco", name: "Costco", icon: "🏪", color: "#8c4a3c", appUrl: "https://www.costco.com" },
   { key: "trader_joes", name: "Trader Joe's", icon: "🌺", color: "#c07a3e", appUrl: "https://www.traderjoes.com" },
-  { key: "whole_foods", name: "Whole Foods", icon: "🥬", color: "#5f7161", appUrl: "https://www.wholefoodsmarket.com" },
+  { key: "whole_foods", name: "Whole Foods", icon: "🥬", color: "#4a6fa5", appUrl: "https://www.wholefoodsmarket.com" },
   { key: "aldi", name: "Aldi", icon: "🧺", color: "#7a6c5d", appUrl: "https://www.aldi.us" },
-  { key: "kroger", name: "Kroger", icon: "🛒", color: "#4f6355", appUrl: "https://www.kroger.com" },
+  { key: "kroger", name: "Kroger", icon: "🛒", color: "#35507a", appUrl: "https://www.kroger.com" },
   { key: "safeway", name: "Safeway", icon: "🏬", color: "#9a5b4f", appUrl: "https://www.safeway.com" },
-  { key: "publix", name: "Publix", icon: "🥬", color: "#6e7f5c", appUrl: "https://www.publix.com" },
+  { key: "publix", name: "Publix", icon: "🥬", color: "#5b82b4", appUrl: "https://www.publix.com" },
   { key: "other", name: "Other", icon: "📦", color: "#78716c", appUrl: "" },
 ];
 
 export const DEFAULT_CATEGORIES = [
-  { key: "produce", name: "Produce", icon: "🥑", color: "#6e7f5c" },
+  { key: "produce", name: "Produce", icon: "🥑", color: "#5b82b4" },
   { key: "dairy", name: "Dairy", icon: "🧀", color: "#c2a15c" },
   { key: "meat", name: "Meat", icon: "🥩", color: "#a15c4d" },
   { key: "bakery", name: "Bakery", icon: "🍞", color: "#b07d4f" },
   { key: "frozen", name: "Frozen", icon: "🧊", color: "#7d8a94" },
   { key: "pantry", name: "Pantry", icon: "🥫", color: "#8a7d6b" },
-  { key: "beverages", name: "Beverages", icon: "🥤", color: "#6b7f7a" },
+  { key: "beverages", name: "Beverages", icon: "🥤", color: "#5e7fa6" },
   { key: "snacks", name: "Snacks", icon: "🍿", color: "#b08a5a" },
   { key: "household", name: "Household", icon: "🧹", color: "#6e6a61" },
-  { key: "personal_care", name: "Personal Care", icon: "🧴", color: "#7a8471" },
+  { key: "personal_care", name: "Personal Care", icon: "🧴", color: "#6e8db3" },
   { key: "other", name: "Other", icon: "📦", color: "#78716c" },
 ];
 

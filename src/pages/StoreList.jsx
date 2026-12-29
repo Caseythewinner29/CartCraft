@@ -272,7 +272,7 @@ export default function StoreList() {
             className="text-center py-12"
           >
             <div className="w-14 h-14 rounded-full bg-[#EEF1EE] flex items-center justify-center mx-auto mb-4">
-              <CheckCheck className="w-7 h-7 text-[#5F7161]" />
+              <CheckCheck className="w-7 h-7 text-[#4A6FA5]" />
             </div>
             <h3 className="text-lg font-semibold text-stone-800">All done</h3>
             <p className="text-sm text-stone-500 mt-1">You've checked off everything at {store.name}</p>

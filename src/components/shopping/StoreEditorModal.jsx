@@ -11,7 +11,7 @@ import { STORE_ICONS, tint } from "./StoreConfig";
 // Add a new store (store = null) or customize an existing one.
 // Deleting a store moves its items to "Other" — nothing is lost.
 export default function StoreEditorModal({ open, onClose, store, itemCount = 0, onSaved, onDeleted }) {
-  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#5f7161", appUrl: "" });
+  const [form, setForm] = useState({ name: "", icon: "🛒", color: "#4a6fa5", appUrl: "" });
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
       setForm(
         store
           ? { name: store.name, icon: store.icon, color: store.color, appUrl: store.appUrl || "" }
-          : { name: "", icon: "🛒", color: "#5f7161", appUrl: "" }
+          : { name: "", icon: "🛒", color: "#4a6fa5", appUrl: "" }
       );
       setConfirmingDelete(false);
     }

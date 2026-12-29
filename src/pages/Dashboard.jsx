@@ -148,7 +148,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h1 className="flex items-center gap-2.5 text-[28px] font-semibold tracking-tight text-stone-900">
-                <span className="w-10 h-10 rounded-xl bg-[#5F7161] flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-[#4A6FA5] flex items-center justify-center shrink-0">
                   <ShoppingCart className="w-5 h-5 text-white" />
                 </span>
                 CartCraft
@@ -232,7 +232,7 @@ export default function Dashboard() {
                   placeholder="Search items..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="pl-10 h-11 rounded-xl border-stone-200 bg-white shadow-none focus-visible:ring-[#5F7161]/40"
+                  className="pl-10 h-11 rounded-xl border-stone-200 bg-white shadow-none focus-visible:ring-[#4A6FA5]/40"
                 />
               </div>
             )}
