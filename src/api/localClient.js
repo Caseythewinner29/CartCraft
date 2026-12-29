@@ -1,4 +1,4 @@
-// Local data layer for CartCraft. No Base44, no server: shopping items,
+// Local data layer for CartCraft. No server: shopping items,
 // stores, and categories are stored in the browser's localStorage on this
 // device. The interface mirrors what the pages already call, so swapping
 // this for a hosted database later only means changing this one file.
