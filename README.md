@@ -1,5 +1,7 @@
 # CartCraft
 
+**Live site:** [https://cartcraftbycasey.vercel.app](https://cartcraftbycasey.vercel.app)
+
 CartCraft is a shopping-list application I developed to make grocery planning more organized and efficient. Rather than maintaining a single undifferentiated list, CartCraft groups items by store, reflecting how shopping trips are actually completed.
 
 Each store has its own list, allowing items to be reviewed and checked off in context while shopping. A consolidated view remains available for planning across all stores.
