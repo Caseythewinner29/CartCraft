@@ -57,43 +57,43 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4 mt-2">
             <div>
-              <Label className="text-sm font-medium text-gray-600">Item Name</Label>
+              <Label className="text-sm font-medium text-slate-600">Item Name</Label>
               <Input
                 placeholder="e.g. Organic Milk"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="mt-1.5 h-11 rounded-xl border-gray-200 focus-visible:ring-[#111827]/40"
+                className="mt-1.5 h-11 rounded-xl border-slate-200 focus-visible:ring-[#111827]/40"
                 autoFocus
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-sm font-medium text-gray-600">Quantity</Label>
+                <Label className="text-sm font-medium text-slate-600">Quantity</Label>
                 <Input
                   type="number"
                   min="1"
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })}
-                  className="mt-1.5 h-11 rounded-xl border-gray-200"
+                  className="mt-1.5 h-11 rounded-xl border-slate-200"
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-600">Unit</Label>
+                <Label className="text-sm font-medium text-slate-600">Unit</Label>
                 <Input
                   placeholder="lbs, oz, pack..."
                   value={form.unit}
                   onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                  className="mt-1.5 h-11 rounded-xl border-gray-200"
+                  className="mt-1.5 h-11 rounded-xl border-slate-200"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-sm font-medium text-gray-600">Store</Label>
+                <Label className="text-sm font-medium text-slate-600">Store</Label>
                 <Select value={form.store} onValueChange={(v) => setForm({ ...form, store: v })}>
-                  <SelectTrigger className="mt-1.5 h-11 rounded-xl border-gray-200">
+                  <SelectTrigger className="mt-1.5 h-11 rounded-xl border-slate-200">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -116,9 +116,9 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
                 </button>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-600">Category</Label>
+                <Label className="text-sm font-medium text-slate-600">Category</Label>
                 <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                  <SelectTrigger className="mt-1.5 h-11 rounded-xl border-gray-200">
+                  <SelectTrigger className="mt-1.5 h-11 rounded-xl border-slate-200">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -143,18 +143,18 @@ export default function AddItemModal({ open, onClose, onAdd, defaultStore }) {
             </div>
 
             <div>
-              <Label className="text-sm font-medium text-gray-600">Notes (optional)</Label>
+              <Label className="text-sm font-medium text-slate-600">Notes (optional)</Label>
               <Textarea
                 placeholder="Brand preference, size, etc..."
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                className="mt-1.5 rounded-xl border-gray-200 resize-none h-20"
+                className="mt-1.5 rounded-xl border-slate-200 resize-none h-20"
               />
             </div>
 
             <Button
               type="submit"
-              className="w-full h-11 rounded-xl text-white font-medium bg-gray-800 hover:bg-gray-700 shadow-none"
+              className="w-full h-11 rounded-xl text-white font-medium bg-slate-800 hover:bg-slate-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add to List

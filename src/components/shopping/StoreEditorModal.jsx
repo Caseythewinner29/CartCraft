@@ -51,7 +51,7 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
         </DialogHeader>
 
         {/* Live preview */}
-        <div className="rounded-2xl border border-gray-200 bg-[#F9FAFB] p-4 flex items-center gap-3">
+        <div className="rounded-2xl border border-slate-200 bg-[#F6F8FC] p-4 flex items-center gap-3">
           <span
             className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0"
             style={{ backgroundColor: tint(form.color, 0.16) }}
@@ -59,21 +59,21 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
             {form.icon || "🛒"}
           </span>
           <div className="min-w-0">
-            <p className="font-semibold truncate text-gray-800">
+            <p className="font-semibold truncate text-slate-800">
               {form.name.trim() || "Your Store"}
             </p>
-            <p className="text-xs text-gray-500">Preview</p>
+            <p className="text-xs text-slate-500">Preview</p>
           </div>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4 mt-1">
           <div>
-            <Label className="text-sm font-medium text-gray-600">Store Name</Label>
+            <Label className="text-sm font-medium text-slate-600">Store Name</Label>
             <Input
               placeholder="e.g. Farmers Market"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white"
+              className="mt-1.5 h-11 rounded-xl border-slate-200 bg-white"
               autoFocus={!store}
             />
           </div>
@@ -88,19 +88,19 @@ export default function StoreEditorModal({ open, onClose, store, itemCount = 0, 
           <ColorPicker value={form.color} onChange={(color) => setForm({ ...form, color })} />
 
           <div>
-            <Label className="text-sm font-medium text-gray-600">Website (optional)</Label>
+            <Label className="text-sm font-medium text-slate-600">Website (optional)</Label>
             <Input
               placeholder="https://…"
               value={form.appUrl}
               onChange={(e) => setForm({ ...form, appUrl: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white"
+              className="mt-1.5 h-11 rounded-xl border-slate-200 bg-white"
             />
           </div>
 
           <Button
             type="submit"
             disabled={!form.name.trim()}
-            className="w-full h-11 rounded-xl text-white font-medium bg-gray-800 hover:bg-gray-700 shadow-none"
+            className="w-full h-11 rounded-xl text-white font-medium bg-slate-800 hover:bg-slate-700 shadow-none"
           >
             {store ? "Save Changes" : "Add Store"}
           </Button>

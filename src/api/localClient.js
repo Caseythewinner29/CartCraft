@@ -20,7 +20,7 @@ export const DEFAULT_STORES = [
   { key: "kroger", name: "Kroger", icon: "🛒", color: "#1d4ed8", appUrl: "https://www.kroger.com" },
   { key: "safeway", name: "Safeway", icon: "🏬", color: "#dc2626", appUrl: "https://www.safeway.com" },
   { key: "publix", name: "Publix", icon: "🟢", color: "#15803d", appUrl: "https://www.publix.com" },
-  { key: "other", name: "Other", icon: "📦", color: "#6b7280", appUrl: "" },
+  { key: "other", name: "Other", icon: "📦", color: "#64748B", appUrl: "" },
 ];
 
 export const DEFAULT_CATEGORIES = [
@@ -34,7 +34,7 @@ export const DEFAULT_CATEGORIES = [
   { key: "snacks", name: "Snacks", icon: "🍿", color: "#f472b6" },
   { key: "household", name: "Household", icon: "🧹", color: "#6366f1" },
   { key: "personal_care", name: "Personal Care", icon: "🧴", color: "#14b8a6" },
-  { key: "other", name: "Other", icon: "📦", color: "#6b7280" },
+  { key: "other", name: "Other", icon: "📦", color: "#64748B" },
 ];
 
 function readJSON(key, fallback) {
@@ -164,7 +164,7 @@ function restoreOriginalCatalog(storageKey, defaults, entries) {
       return updated;
     });
     const other = next.find((e) => e.key === "other");
-    if (other && other.color?.toLowerCase() === "#78716c") { other.color = "#6b7280"; changed = true; }
+    if (other && other.color?.toLowerCase() === "#78716c") { other.color = "#64748B"; changed = true; }
     localStorage.setItem(RESTORE_STYLE_KEY + storageKey, "1");
     if (changed) localStorage.setItem(storageKey, JSON.stringify(next));
     return next;
@@ -200,7 +200,7 @@ function makeCatalog(storageKey, defaults, itemField) {
       const clean = {
         name: entry.name.trim(),
         icon: entry.icon?.trim() || "🛒",
-        color: entry.color || "#6b7280",
+        color: entry.color || "#64748B",
         ...(itemField === "store" ? { appUrl: entry.appUrl?.trim() || "" } : {}),
       };
       if (entry.key) {

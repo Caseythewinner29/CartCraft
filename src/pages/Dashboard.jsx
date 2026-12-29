@@ -133,8 +133,8 @@ export default function Dashboard() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="animate-pulse flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-200" />
-          <div className="h-3 w-24 bg-gray-200/70 rounded" />
+          <div className="w-10 h-10 rounded-full bg-slate-200" />
+          <div className="h-3 w-24 bg-slate-200/70 rounded" />
         </div>
       </div>
     );
@@ -147,13 +147,13 @@ export default function Dashboard() {
         <div className="pt-10 pb-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h1 className="flex items-center gap-2.5 text-[28px] font-semibold tracking-tight text-gray-900">
+              <h1 className="flex items-center gap-2.5 text-[28px] font-semibold tracking-tight text-slate-900">
                 <span className="w-10 h-10 rounded-xl bg-[#111827] flex items-center justify-center shrink-0">
                   <ShoppingCart className="w-5 h-5 text-white" />
                 </span>
                 CartCraft
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1">
                 {items.length === 0
                   ? "Everything you need, organized by store"
                   : `${remainingItems} item${remainingItems !== 1 ? "s" : ""} left to buy`}
@@ -161,7 +161,7 @@ export default function Dashboard() {
             </div>
             <Button
               onClick={() => setShowAddModal(true)}
-              className="h-11 px-5 rounded-xl text-white shrink-0 bg-gray-800 hover:bg-gray-700 shadow-none"
+              className="h-11 px-5 rounded-xl text-white shrink-0 bg-slate-800 hover:bg-slate-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Item
@@ -187,8 +187,8 @@ export default function Dashboard() {
               className={cn(
                 "flex-1 py-2.5 rounded-full text-sm font-medium transition-all",
                 view === key
-                  ? "bg-white text-gray-900 shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-white text-slate-900 shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
+                  : "text-slate-500 hover:text-slate-700"
               )}
             >
               {label}
@@ -201,7 +201,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-end mb-4">
               <button
                 onClick={() => setEditingStore(null)}
-                className="text-sm font-medium text-gray-600 hover:text-gray-900 inline-flex items-center gap-1 bg-white border border-gray-200 rounded-full px-3.5 py-1.5 transition-colors"
+                className="text-sm font-medium text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 bg-white border border-slate-200 rounded-full px-3.5 py-1.5 transition-colors"
               >
                 <Plus className="w-4 h-4" /> Add Store
               </button>
@@ -219,7 +219,7 @@ export default function Dashboard() {
                 ))}
               </AnimatePresence>
             </div>
-            <p className="text-xs text-gray-400 mt-5 text-center">
+            <p className="text-xs text-slate-400 mt-5 text-center">
               Tap a store to see its items. Tap the pencil to customize it.
             </p>
           </div>
@@ -227,12 +227,12 @@ export default function Dashboard() {
           <div>
             {items.length > 0 && (
               <div className="relative mb-6">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <Input
                   placeholder="Search items..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="pl-10 h-11 rounded-xl border-gray-200 bg-white shadow-none focus-visible:ring-[#111827]/40"
+                  className="pl-10 h-11 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-[#111827]/40"
                 />
               </div>
             )}
@@ -251,14 +251,14 @@ export default function Dashboard() {
                         >
                           {store.icon}
                         </span>
-                        <h3 className="text-sm font-semibold text-gray-700">
+                        <h3 className="text-sm font-semibold text-slate-700">
                           {store.name}
                         </h3>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-slate-400">
                           {unchecked} left
                         </span>
                       </div>
-                      <div className="bg-white rounded-2xl border border-gray-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-gray-100 overflow-hidden">
+                      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-slate-100 overflow-hidden">
                         <AnimatePresence>
                           {storeItems.map((item) => (
                             <ShoppingItemRow
@@ -294,11 +294,11 @@ export default function Dashboard() {
 
             {/* Categories live here, collapsed, so they don't crowd the
                 main screen. Tap to open, tap a category to customize. */}
-            <div className="mt-10 border-t border-gray-200/80 pt-4">
+            <div className="mt-10 border-t border-slate-200/80 pt-4">
               <button
                 onClick={() => setShowCategories((s) => !s)}
                 aria-expanded={showCategories}
-                className="w-full flex items-center justify-between py-1 text-sm font-medium text-gray-500 hover:text-gray-800 transition-colors"
+                className="w-full flex items-center justify-between py-1 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors"
               >
                 <span className="inline-flex items-center gap-2">
                   <Tags className="w-4 h-4" /> Categories
@@ -317,7 +317,7 @@ export default function Dashboard() {
                       <button
                         key={category.key}
                         onClick={() => setEditingCategory(category)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300"
                       >
                         <span
                           className="w-5 h-5 rounded-md flex items-center justify-center text-xs"
@@ -327,7 +327,7 @@ export default function Dashboard() {
                         </span>
                         {category.name}
                         {countsByCategory[category.key] > 0 && (
-                          <span className="text-[11px] text-gray-400">
+                          <span className="text-[11px] text-slate-400">
                             ({countsByCategory[category.key]})
                           </span>
                         )}
@@ -335,12 +335,12 @@ export default function Dashboard() {
                     ))}
                     <button
                       onClick={() => setEditingCategory(null)}
-                      className="inline-flex items-center gap-1 rounded-full border border-dashed border-gray-300 px-3.5 py-2 text-sm font-medium text-gray-500 hover:text-gray-800 hover:border-gray-400 transition-colors"
+                      className="inline-flex items-center gap-1 rounded-full border border-dashed border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 hover:border-slate-400 transition-colors"
                     >
                       <Plus className="w-4 h-4" /> Add Category
                     </button>
                   </div>
-                  <p className="text-xs text-gray-400 mt-3">
+                  <p className="text-xs text-slate-400 mt-3">
                     Tap a category to customize it.
                   </p>
                 </div>

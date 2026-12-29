@@ -52,7 +52,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
 
         {/* Live preview */}
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700">
             <span
               className="w-5 h-5 rounded-md flex items-center justify-center text-xs"
               style={{ backgroundColor: tint(form.color, 0.16) }}
@@ -61,17 +61,17 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
             </span>
             {form.name.trim() || "Your Category"}
           </span>
-          <span className="text-xs text-gray-400">Preview</span>
+          <span className="text-xs text-slate-400">Preview</span>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4 mt-1">
           <div>
-            <Label className="text-sm font-medium text-gray-600">Category Name</Label>
+            <Label className="text-sm font-medium text-slate-600">Category Name</Label>
             <Input
               placeholder="e.g. Baking Supplies"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="mt-1.5 h-11 rounded-xl border-gray-200 bg-white"
+              className="mt-1.5 h-11 rounded-xl border-slate-200 bg-white"
               autoFocus={!category}
             />
           </div>
@@ -88,7 +88,7 @@ export default function CategoryEditorModal({ open, onClose, category, itemCount
           <Button
             type="submit"
             disabled={!form.name.trim()}
-            className="w-full h-11 rounded-xl text-white font-medium bg-gray-800 hover:bg-gray-700 shadow-none"
+            className="w-full h-11 rounded-xl text-white font-medium bg-slate-800 hover:bg-slate-700 shadow-none"
           >
             {category ? "Save Changes" : "Add Category"}
           </Button>

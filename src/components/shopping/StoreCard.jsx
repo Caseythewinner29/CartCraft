@@ -20,7 +20,7 @@ export default function StoreCard({ store, itemCount, checkedCount, onEdit }) {
       transition={{ duration: 0.25 }}
     >
       <Link to={createPageUrl("StoreList") + `?store=${store.key}`} className="block">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3 min-w-0">
               <span
@@ -30,10 +30,10 @@ export default function StoreCard({ store, itemCount, checkedCount, onEdit }) {
                 {store.icon}
               </span>
               <div className="min-w-0">
-                <h3 className="font-semibold text-[15px] text-gray-800 truncate">
+                <h3 className="font-semibold text-[15px] text-slate-800 truncate">
                   {store.name}
                 </h3>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   {itemCount === 0
                     ? "No items yet"
                     : remaining > 0
@@ -53,7 +53,7 @@ export default function StoreCard({ store, itemCount, checkedCount, onEdit }) {
                     e.stopPropagation();
                     onEdit(store);
                   }}
-                  className="p-2 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -65,19 +65,19 @@ export default function StoreCard({ store, itemCount, checkedCount, onEdit }) {
                   rel="noopener noreferrer"
                   aria-label={`Open ${store.name} website`}
                   onClick={(e) => e.stopPropagation()}
-                  className="p-2 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
-              <div className="p-2 text-gray-300">
+              <div className="p-2 text-slate-300">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </div>
           </div>
 
           {/* Progress bar */}
-          <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
             <motion.div
               className="h-full rounded-full"
               style={{ backgroundColor: store.color }}
@@ -88,8 +88,8 @@ export default function StoreCard({ store, itemCount, checkedCount, onEdit }) {
           </div>
 
           <div className="flex justify-between mt-2">
-            <span className="text-[11px] text-gray-400">{checkedCount} done</span>
-            <span className="text-[11px] text-gray-400">{itemCount} total</span>
+            <span className="text-[11px] text-slate-400">{checkedCount} done</span>
+            <span className="text-[11px] text-slate-400">{itemCount} total</span>
           </div>
         </div>
       </Link>

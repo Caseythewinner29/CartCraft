@@ -7,7 +7,7 @@
 export const COLOR_SWATCHES = [
   "#2563eb", "#ef4444", "#ea580c", "#f97316", "#eab308", "#22c55e",
   "#16a34a", "#14b8a6", "#38bdf8", "#0284c7", "#6366f1", "#a855f7",
-  "#ec4899", "#f472b6", "#dc2626", "#1d4ed8", "#6b7280", "#111827",
+  "#ec4899", "#f472b6", "#dc2626", "#1d4ed8", "#64748B", "#111827",
 ];
 
 export const STORE_ICONS = [
@@ -23,7 +23,7 @@ export const CATEGORY_ICONS = [
 ];
 
 function hexToRgb(hex) {
-  const clean = (hex || "#6b7280").replace("#", "");
+  const clean = (hex || "#64748B").replace("#", "");
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
   const n = parseInt(full, 16);
   if (Number.isNaN(n)) return { r: 120, g: 113, b: 108 };

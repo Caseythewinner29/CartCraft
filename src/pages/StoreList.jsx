@@ -90,8 +90,8 @@ export default function StoreList() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="animate-pulse flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-200" />
-          <div className="h-3 w-24 bg-gray-200/70 rounded" />
+          <div className="w-10 h-10 rounded-full bg-slate-200" />
+          <div className="h-3 w-24 bg-slate-200/70 rounded" />
         </div>
       </div>
     );
@@ -107,13 +107,13 @@ export default function StoreList() {
             onClick={() => {
               try { localStorage.setItem("cartcraft_view", "stores"); } catch {}
             }}
-            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-800 transition-colors mb-4"
+            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 transition-colors mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             All Stores
           </Link>
 
-          <div className="rounded-2xl p-6 mt-2 border border-gray-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+          <div className="rounded-2xl p-6 mt-2 border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <span
@@ -123,10 +123,10 @@ export default function StoreList() {
                   {store.icon}
                 </span>
                 <div className="min-w-0">
-                  <h1 className="text-xl font-semibold truncate text-gray-900">
+                  <h1 className="text-xl font-semibold truncate text-slate-900">
                     {store.name}
                   </h1>
-                  <p className="text-sm text-gray-500 mt-0.5">
+                  <p className="text-sm text-slate-500 mt-0.5">
                     {totalCount - checkedCount} of {totalCount} items remaining
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export default function StoreList() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setShowStoreEditor(true)}
-                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-gray-50 border border-gray-200 text-gray-600"
+                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-slate-50 border border-slate-200 text-slate-600"
                 >
                   <Pencil className="w-4 h-4" />
                   <span className="hidden sm:inline">Customize</span>
@@ -144,7 +144,7 @@ export default function StoreList() {
                     href={store.appUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-gray-50 border border-gray-200 text-gray-600"
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-white hover:bg-slate-50 border border-slate-200 text-slate-600"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span className="hidden sm:inline">Open App</span>
@@ -156,7 +156,7 @@ export default function StoreList() {
             {/* Progress */}
             {totalCount > 0 && (
               <div className="mt-4">
-                <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                   <motion.div
                     className="h-full rounded-full"
                     style={{ backgroundColor: store.color }}
@@ -184,8 +184,8 @@ export default function StoreList() {
                 className={cn(
                   "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
                   filter === key
-                    ? "bg-white text-gray-900 shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-white text-slate-900 shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
+                    : "text-slate-500 hover:text-slate-700"
                 )}
               >
                 {label}
@@ -199,7 +199,7 @@ export default function StoreList() {
                 variant="ghost"
                 size="sm"
                 onClick={() => clearCompletedMutation.mutate()}
-                className="text-gray-400 hover:text-red-500 text-xs rounded-lg"
+                className="text-slate-400 hover:text-red-500 text-xs rounded-lg"
               >
                 <Trash2 className="w-3.5 h-3.5 mr-1" />
                 Clear Done
@@ -208,7 +208,7 @@ export default function StoreList() {
             <Button
               onClick={() => setShowAddModal(true)}
               size="sm"
-              className="rounded-xl text-white bg-gray-800 hover:bg-gray-700 shadow-none"
+              className="rounded-xl text-white bg-slate-800 hover:bg-slate-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-1" />
               Add
@@ -230,12 +230,12 @@ export default function StoreList() {
                     >
                       {cat.icon}
                     </span>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       {cat.name}
                     </h3>
-                    <span className="text-xs text-gray-400">({categoryItems.length})</span>
+                    <span className="text-xs text-slate-400">({categoryItems.length})</span>
                   </div>
-                  <div className="bg-white rounded-2xl border border-gray-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-gray-100 overflow-hidden">
+                  <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-slate-100 overflow-hidden">
                     <AnimatePresence>
                       {categoryItems.map((item) => (
                         <ShoppingItemRow
@@ -274,8 +274,8 @@ export default function StoreList() {
             <div className="w-14 h-14 rounded-full bg-[#EEF1EE] flex items-center justify-center mx-auto mb-4">
               <CheckCheck className="w-7 h-7 text-[#111827]" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-800">All done</h3>
-            <p className="text-sm text-gray-500 mt-1">You've checked off everything at {store.name}</p>
+            <h3 className="text-lg font-semibold text-slate-800">All done</h3>
+            <p className="text-sm text-slate-500 mt-1">You've checked off everything at {store.name}</p>
           </motion.div>
         )}
       </div>

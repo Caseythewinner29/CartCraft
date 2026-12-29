@@ -20,14 +20,14 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
       transition={{ duration: 0.2 }}
       className={cn(
         "group flex items-center gap-3 px-4 py-3 transition-all duration-200",
-        "hover:bg-gray-50",
+        "hover:bg-slate-50",
         item.checked && "opacity-50"
       )}
     >
       <Checkbox
         checked={item.checked}
         onCheckedChange={() => onToggle(item)}
-        className="h-5 w-5 rounded-full border-2 border-gray-300 data-[state=checked]:bg-[#111827] data-[state=checked]:border-[#111827]"
+        className="h-5 w-5 rounded-full border-2 border-slate-300 data-[state=checked]:bg-[#111827] data-[state=checked]:border-[#111827]"
       />
 
       <span
@@ -40,22 +40,22 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
 
       <div className="flex-1 min-w-0">
         <p className={cn(
-          "font-medium text-gray-800 truncate transition-all",
-          item.checked && "line-through text-gray-400"
+          "font-medium text-slate-800 truncate transition-all",
+          item.checked && "line-through text-slate-400"
         )}>
           {item.name}
         </p>
         <div className="flex items-center gap-2 mt-0.5">
           {item.quantity > 1 && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-slate-500">
               {item.quantity}{item.unit ? ` ${item.unit}` : "x"}
             </span>
           )}
           {item.quantity === 1 && item.unit && (
-            <span className="text-xs text-gray-500">1 {item.unit}</span>
+            <span className="text-xs text-slate-500">1 {item.unit}</span>
           )}
           {item.notes && (
-            <span className="text-xs text-gray-400 truncate max-w-[180px]">
+            <span className="text-xs text-slate-400 truncate max-w-[180px]">
               — {item.notes}
             </span>
           )}
@@ -67,7 +67,7 @@ export default function ShoppingItemRow({ item, onToggle, onDelete }) {
         size="icon"
         onClick={() => onDelete(item)}
         aria-label={`Delete ${item.name}`}
-        className="sm:opacity-0 sm:group-hover:opacity-100 transition-opacity h-8 w-8 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg shrink-0"
+        className="sm:opacity-0 sm:group-hover:opacity-100 transition-opacity h-8 w-8 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg shrink-0"
       >
         <Trash2 className="h-4 w-4" />
       </Button>

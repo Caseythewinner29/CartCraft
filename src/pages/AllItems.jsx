@@ -72,8 +72,8 @@ export default function AllItems() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="animate-pulse flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-200" />
-          <div className="h-3 w-24 bg-gray-200/70 rounded" />
+          <div className="w-10 h-10 rounded-full bg-slate-200" />
+          <div className="h-3 w-24 bg-slate-200/70 rounded" />
         </div>
       </div>
     );
@@ -86,16 +86,16 @@ export default function AllItems() {
         <div className="pt-10 pb-4">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div>
-              <h1 className="text-[28px] font-semibold tracking-tight text-gray-900">
+              <h1 className="text-[28px] font-semibold tracking-tight text-slate-900">
                 All Items
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1">
                 {items.filter((i) => !i.checked).length} items remaining
               </p>
             </div>
             <Button
               onClick={() => setShowAddModal(true)}
-              className="h-11 px-5 rounded-xl text-white shrink-0 bg-gray-800 hover:bg-gray-700 shadow-none"
+              className="h-11 px-5 rounded-xl text-white shrink-0 bg-slate-800 hover:bg-slate-700 shadow-none"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Item
@@ -104,12 +104,12 @@ export default function AllItems() {
 
           {/* Search */}
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <Input
               placeholder="Search items..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10 h-11 rounded-xl border-gray-200 bg-white shadow-none focus-visible:ring-[#111827]/40"
+              className="pl-10 h-11 rounded-xl border-slate-200 bg-white shadow-none focus-visible:ring-[#111827]/40"
             />
           </div>
         </div>
@@ -129,14 +129,14 @@ export default function AllItems() {
                     >
                       {store.icon}
                     </span>
-                    <h3 className="text-sm font-semibold text-gray-700">
+                    <h3 className="text-sm font-semibold text-slate-700">
                       {store.name}
                     </h3>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-slate-400">
                       {unchecked} left
                     </span>
                   </div>
-                  <div className="bg-white rounded-2xl border border-gray-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-gray-100 overflow-hidden">
+                  <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.05)] divide-y divide-slate-100 overflow-hidden">
                     <AnimatePresence>
                       {storeItems.map((item) => (
                         <ShoppingItemRow
